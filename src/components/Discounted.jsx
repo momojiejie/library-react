@@ -1,20 +1,19 @@
 import React from "react";
-import Book from "./Book";
 import { books } from "../data";
+import Book from "./ui/Book";
 
-const Features = () => {
+export default function Discounted() {
   return (
     <section id="recent">
       <div className="container">
         <div className="row">
           <h2 className="section__title">
-            Discounted <span className="purple">Books</span>
+            Discount <span className="purple">Books</span>
           </h2>
           <div className="books">
             {books
-              .slice()
-              .filter(book => book.salePrice > 0)
-              .slice(0, 8)
+              .filter((book) => book.salePrice > 0)
+              .slice(0.8)
               .map((book) => (
                 <Book book={book} key={book.id} />
               ))}
@@ -23,6 +22,4 @@ const Features = () => {
       </div>
     </section>
   );
-};
-
-export default Features;
+}

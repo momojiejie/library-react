@@ -1,6 +1,6 @@
 import React from "react";
 
-const Price = ({ salePrice, originalPrice }) => {
+export default function Price({ salePrice, originalPrice }) {
   return (
     <div className="book__price">
       {salePrice ? (
@@ -11,10 +11,8 @@ const Price = ({ salePrice, originalPrice }) => {
           ${salePrice.toFixed(2)}
         </>
       ) : (
-        `$${originalPrice.toFixed(2)}`
+        <>${originalPrice.toFixed(2)}</>
       )}
     </div>
   );
-};
-
-export default Price;
+}

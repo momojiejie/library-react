@@ -1,7 +1,7 @@
-import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import React from "react";
 
-const Ratings = ({ rating }) => {
+export default function Rating({ rating }) {
   return (
     <div className="book__ratings">
       {new Array(Math.floor(rating)).fill(0).map((_, index) => (
@@ -10,6 +10,4 @@ const Ratings = ({ rating }) => {
       {!Number.isInteger(rating) && <FontAwesomeIcon icon="star-half-alt" />}
     </div>
   );
-};
-
-export default Ratings;
+}
